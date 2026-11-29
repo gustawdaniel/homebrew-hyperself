@@ -2,53 +2,68 @@
 
 Oficjalny tap Homebrew dla stacji roboczych macOS w ekosystemie **[hyperself.dev](https://hyperself.dev)**.
 
-Umożliwia instalację demonów telemetrycznych i narzędzi peryferyjnych zarządzanych natywnie przez `brew services` (launchd).
+Umożliwia instalację demonów telemetrycznych, narzędzi CLI oraz aplikacji desktopowych zarządzanych natywnie przez `brew services` i `brew cask`.
 
 ---
 
 ## 🚀 Szybki start
 
 ```bash
-# 1. Dodaj tap do Homebrew
+# 1. Dodaj i zaufaj oficjalnemu tapowi
 brew tap gustawdaniel/hyperself
+brew trust gustawdaniel/hyperself
 
-# 2. Zainstaluj keylogger
-brew install keylogger
+# 2. Zainstaluj wybrane narzędzia
+brew install keylogger window-tracker hyperself
+brew install --cask hyperself-companion
 
-# 3. Uruchom jako serwis w tle (launchd)
+# 3. Uruchom usługi w tle (launchd)
 brew services start keylogger
+brew services start window-tracker
 ```
 
 ---
 
-## 📦 Dostępne Formuły
+## 📦 Dostępne Pakiety
 
-| Formuła | Opis | Zarządzanie serwisem |
+### ⚙️ Usługi w tle (`Formula` + `brew services`)
+
+| Formuła | Opis | Uprawnienia macOS | Zarządzanie serwisem |
+| :--- | :--- | :--- | :--- |
+| `keylogger` | Demon rejestrujący telemetrię klawiatury (CGEventTap + SQLite WAL) z automatycznym maskowaniem pól haseł (`IsSecureEventInputEnabled`). | **Input Monitoring** | `brew services start/stop/restart keylogger` |
+| `window-tracker` | Śledzenie aktywnego okna, aplikacji i czasu skupienia (Focus Time) z pomocnikiem `mac_window_helper`. | **Dostępność (Accessibility)** | `brew services start/stop/restart window-tracker` |
+| `browser-sync` | Cykliczna synchronizacja historii przeglądarek (Chrome, Zen, Safari) do ClickHouse. | Brak | `brew services start/stop/restart browser-sync` |
+
+### 🛠️ Narzędzia CLI
+
+| Formuła | Opis | Komendy |
 | :--- | :--- | :--- |
-| `keylogger` | Demon rejestrujący telemetrię klawiatury (macOS CGEventTap + SQLite WAL) z automatycznym maskowaniem pól haseł (`IsSecureEventInputEnabled`). | `brew services start/stop/restart keylogger` |
+| `hyperself` | Oficjalny klient CLI ekosystemu `hyperself.dev` / Brain OS (zarządzanie sekretami, diagnostyka `doctor`). Dostarcza też alias `brain`. | `hyperself`, `brain` |
+
+### 🖥️ Aplikacje Desktopowe GUI (`Homebrew Cask`)
+
+| Cask | Opis | Instalacja |
+| :--- | :--- | :--- |
+| `hyperself-companion` | Aplikacja z menu bar z dyktafonem AI i mobilnym feedem notatek. | `brew install --cask hyperself-companion` |
 
 ---
 
 ## 🔒 Uprawnienia w macOS (TCC & Code Signing)
 
-W systemie macOS demon klawiatury wymaga jednorazowego zatwierdzenia uprawnień:
-1. Otwórz: **Ustawienia systemowe ➜ Prywatność i ochrona ➜ Monitorowanie wprowadzania (Input Monitoring)**.
-2. Dodaj / włącz:
-   `/opt/homebrew/opt/keylogger/bin/rust-keylogger` *(Apple Silicon)*  
-   lub `/usr/local/opt/keylogger/bin/rust-keylogger` *(Intel)*.
+Wszystkie demony `hyperself.dev` używają spójnego identyfikatora `dev.hyperself.*` oraz certyfikatu podpisu `Hyperself Code Signing`.
 
-### Bezproblemowe aktualizacje (`brew upgrade`)
-Aby kolejne aktualizacje przez `brew upgrade` nie resetowały uprawnień TCC, utwórz w Keychain certyfikat podpisujący o nazwie `Hyperself Code Signing`. Formuła automatycznie podpisze nowo pobraną binarkę tą tożsamością podczas `post_install`.
+Dzięki temu macOS wiąże uprawnienia z certyfikatem tożsamości, a **nie** z jednorazowym hashem pliku — kolejne aktualizacje (`brew upgrade`) nie powodują utraty uprawnień w systemie.
 
 ---
 
 ## 🛠️ Diagnostyka
 
 ```bash
-# Sprawdzenie statusu serwisu
-brew services info keylogger
+# Podgląd działających usług
+brew services list
 
-# Podgląd logów na żywo
+# Podgląd logów
 tail -f ~/.local/share/rust-keylogger/keylogger.log
-tail -f ~/.local/share/rust-keylogger/keylogger.err
+tail -f ~/.local/share/window-tracker/tracker.log
+tail -f ~/.local/share/network-tracker/sync.log
 ```
