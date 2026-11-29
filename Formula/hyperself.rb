@@ -7,7 +7,7 @@ class Hyperself < Formula
   on_macos do
     on_arm do
       url "https://github.com/gustawdaniel/brain-cli/releases/download/v2026.11.15/brain-darwin-arm64"
-      sha256 "7d20e0577223d3cd48159d2ba7afb2826a51be8b580d0a90bec2049cbe0b703f"
+      sha256 "92c0fcbeade80a27ca7fc9d50958b2156d63102b0a65287c778f5e3cee71b53d"
     end
     on_intel do
       url "https://github.com/gustawdaniel/brain-cli/releases/download/v2026.11.15/brain-darwin-amd64"
