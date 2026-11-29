@@ -12,30 +12,37 @@ class BrowserSync < Formula
   end
 
   service do
-    run ["/usr/bin/python3", "-u", opt_bin/"browser-sync"]
-    run_type :interval
-    interval 300
+    run ["/usr/bin/python3", "-u", opt_bin/"browser-sync", "--daemon", "--interval", "180"]
+    keep_alive true
     working_dir "#{Dir.home}/.local/share/network-tracker"
     log_path "#{Dir.home}/.local/share/network-tracker/sync.log"
     error_log_path "#{Dir.home}/.local/share/network-tracker/sync.err"
     environment_variables(
-      PYTHONUNBUFFERED: "1",
-      ENV_FILE: "#{Dir.home}/.config/brain/browser-sync.env"
+      PYTHONUNBUFFERED: "1"
     )
   end
 
   def post_install
     (Dir.home/".local/share/network-tracker").mkpath
-    (Dir.home/".config/brain").mkpath
+    (Dir.home/".config/hyperself").mkpath
+
+    has_cert = system("security find-certificate -c 'Hyperself Code Signing' >/dev/null 2>&1")
+    identity = has_cert ? "Hyperself Code Signing" : "-"
+    system "codesign", "-s", identity, "--identifier", "dev.hyperself.browser-sync", "-f", opt_bin/"browser-sync" if (opt_bin/"browser-sync").exist?
   end
 
   def caveats
     <<~EOS
-      Upewnij się, że plik konfiguracyjny istnieje i zawiera hasło do ClickHouse:
-        ~/.config/brain/browser-sync.env
-
-      Uruchomienie okresowej synchronizacji (co 5 minut):
+      Uruchomienie synchronizacji historii przeglądarek w tle:
         brew services start browser-sync
+
+      Podgląd logów:
+        tail -f ~/.local/share/network-tracker/sync.log
     EOS
+  end
+
+  test do
+    assert_predicate bin/"browser-sync", :exist?
+    assert_predicate bin/"browser-sync", :executable?
   end
 end

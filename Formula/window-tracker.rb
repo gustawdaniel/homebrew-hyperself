@@ -5,7 +5,7 @@ class WindowTracker < Formula
   license "MIT"
 
   url "https://github.com/gustawdaniel/window-tracker/releases/download/v2026.11.15/window_tracker.py"
-  sha256 "0105f72c40bdba8087db080ba2c1f0cb2e9f4820271f33f4fbc8ff27f1cd4779"
+  sha256 "3f6fffec21a790a653b7a706ecf6efba61e7d4375a37cfa8251c818cdd3860aa"
 
   resource "helper" do
     url "https://github.com/gustawdaniel/window-tracker/releases/download/v2026.11.15/mac_window_helper-darwin-universal"
@@ -35,6 +35,7 @@ class WindowTracker < Formula
 
   def post_install
     (Dir.home/".local/share/window-tracker").mkpath
+    (Dir.home/".config/hyperself").mkpath
 
     has_cert = system("security find-certificate -c 'Hyperself Code Signing' >/dev/null 2>&1")
     identity = has_cert ? "Hyperself Code Signing" : "-"
