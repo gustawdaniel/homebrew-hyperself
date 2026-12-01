@@ -1,17 +1,17 @@
 class Keylogger < Formula
   desc "Hyperself Keystroke Telemetry Daemon for macOS"
   homepage "https://hyperself.dev"
-  version "2026.11.15"
+  version "2026.12.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/gustawdaniel/key-logger/releases/download/v2026.11.15/keylogger-darwin-arm64"
-      sha256 "574ba2f39733e1eef75bc5dedc385d2c7969e318d250208a20924ee465119f97"
+      url "https://github.com/gustawdaniel/key-logger/releases/download/v2026.12.1/keylogger-darwin-arm64"
+      sha256 "38d63487aa852a7aad5f76f5429fbdc7664f72f2a876d0035aa0318187b42c40"
     end
     on_intel do
-      url "https://github.com/gustawdaniel/key-logger/releases/download/v2026.11.15/keylogger-darwin-amd64"
-      sha256 "79630d193472bfc84d27c80f1859b3a01c6a6c33ec13c73c32260714247c53b5"
+      url "https://github.com/gustawdaniel/key-logger/releases/download/v2026.12.1/keylogger-darwin-amd64"
+      sha256 "f2fd92e0bc5f9a3c174988314362ece2eb4a6ad6310779f26bca3a232320e256"
     end
   end
 
@@ -33,10 +33,11 @@ class Keylogger < Formula
   end
 
   def post_install
-    (Dir.home/".local/share/rust-keylogger").mkpath
-    (Dir.home/".config/rust-keylogger").mkpath
+    (Pathname.new(Dir.home)/".local/share/rust-keylogger").mkpath
+    (Pathname.new(Dir.home)/".config/rust-keylogger").mkpath
 
-    has_cert = system("security find-certificate -c 'Hyperself Code Signing' >/dev/null 2>&1")
+    has_cert = system("security", "find-certificate", "-c", "Hyperself Code Signing",
+                      out: File::NULL, err: File::NULL)
     identity = has_cert ? "Hyperself Code Signing" : "-"
     system "codesign", "-s", identity, "--identifier", "dev.hyperself.keylogger", "-f", opt_bin/"rust-keylogger"
   end

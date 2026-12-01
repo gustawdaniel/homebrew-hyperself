@@ -1,14 +1,14 @@
 class WindowTracker < Formula
   desc "Hyperself Window and Focus Telemetry Daemon for macOS"
   homepage "https://hyperself.dev"
-  version "2026.11.15"
+  version "2026.12.1"
   license "MIT"
 
-  url "https://github.com/gustawdaniel/window-tracker/releases/download/v2026.11.15/window_tracker.py"
-  sha256 "3f6fffec21a790a653b7a706ecf6efba61e7d4375a37cfa8251c818cdd3860aa"
+  url "https://github.com/gustawdaniel/window-tracker/releases/download/v2026.12.1/window_tracker.py"
+  sha256 "3758849cb0ab7697c33590ab42e82d734dc51042b3801f8d03699d2839079f1e"
 
   resource "helper" do
-    url "https://github.com/gustawdaniel/window-tracker/releases/download/v2026.11.15/mac_window_helper-darwin-universal"
+    url "https://github.com/gustawdaniel/window-tracker/releases/download/v2026.12.1/mac_window_helper-darwin-universal"
     sha256 "f10367980bce6c0d586ece98eabb41e7ab5e9d9016cdbfc9ffcebc1f49b3a320"
   end
 
@@ -34,12 +34,15 @@ class WindowTracker < Formula
   end
 
   def post_install
-    (Dir.home/".local/share/window-tracker").mkpath
-    (Dir.home/".config/hyperself").mkpath
+    (Pathname.new(Dir.home)/".local/share/window-tracker").mkpath
+    (Pathname.new(Dir.home)/".config/hyperself").mkpath
 
-    has_cert = system("security find-certificate -c 'Hyperself Code Signing' >/dev/null 2>&1")
-    identity = has_cert ? "Hyperself Code Signing" : "-"
-    system "codesign", "-s", identity, "--identifier", "dev.hyperself.window-tracker", "-f", opt_bin/"mac_window_helper" if (opt_bin/"mac_window_helper").exist?
+    if (opt_bin/"mac_window_helper").exist?
+      has_cert = system("security", "find-certificate", "-c", "Hyperself Code Signing",
+                        out: File::NULL, err: File::NULL)
+      identity = has_cert ? "Hyperself Code Signing" : "-"
+      system "codesign", "-s", identity, "--identifier", "dev.hyperself.window-tracker", "-f", opt_bin/"mac_window_helper"
+    end
   end
 
   def caveats
@@ -56,5 +59,10 @@ class WindowTracker < Formula
       Podgląd logów:
         tail -f ~/.local/share/window-tracker/tracker.log
     EOS
+  end
+
+  test do
+    assert_predicate bin/"window-tracker", :exist?
+    assert_predicate bin/"mac_window_helper", :executable?
   end
 end

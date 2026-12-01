@@ -1,10 +1,10 @@
 class AtuinForwarder < Formula
   desc "Hyperself Shell History OTLP Forwarder (Atuin SQLite to Ingest / ClickHouse)"
   homepage "https://hyperself.dev"
-  version "2026.11.15"
+  version "2026.12.1"
   license "MIT"
 
-  url "https://github.com/gustawdaniel/brain-cli/releases/download/v2026.11.15/atuin-otlp-forwarder.py"
+  url "https://github.com/gustawdaniel/brain-cli/releases/download/v2026.12.1/atuin-otlp-forwarder.py"
   sha256 "8934745594dd62a0e9cd1e743c35ace2689cceed63968475f04c8cad03c1eb54"
 
   def install
@@ -23,12 +23,8 @@ class AtuinForwarder < Formula
   end
 
   def post_install
-    (Dir.home/".local/share/atuin").mkpath
-    (Dir.home/".config/hyperself").mkpath
-
-    has_cert = system("security find-certificate -c 'Hyperself Code Signing' >/dev/null 2>&1")
-    identity = has_cert ? "Hyperself Code Signing" : "-"
-    system "codesign", "-s", identity, "--identifier", "dev.hyperself.atuin-forwarder", "-f", opt_bin/"atuin-forwarder" if (opt_bin/"atuin-forwarder").exist?
+    (Pathname.new(Dir.home)/".local/share/atuin").mkpath
+    (Pathname.new(Dir.home)/".config/hyperself").mkpath
   end
 
   def caveats

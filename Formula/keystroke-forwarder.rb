@@ -1,10 +1,10 @@
 class KeystrokeForwarder < Formula
   desc "Hyperself Keystroke OTLP Forwarder (SQLite to Ingest / ClickHouse)"
   homepage "https://hyperself.dev"
-  version "2026.11.15"
+  version "2026.12.1"
   license "MIT"
 
-  url "https://github.com/gustawdaniel/key-logger/releases/download/v2026.11.15/keystroke-otlp-forwarder.py"
+  url "https://github.com/gustawdaniel/key-logger/releases/download/v2026.12.1/keystroke-otlp-forwarder.py"
   sha256 "6f04fe012eb30dd6d89e59c24be1732a673eb34026e83dcc6b91676543754ba5"
 
   depends_on "keylogger"
@@ -25,12 +25,8 @@ class KeystrokeForwarder < Formula
   end
 
   def post_install
-    (Dir.home/".local/share/rust-keylogger").mkpath
-    (Dir.home/".config/hyperself").mkpath
-
-    has_cert = system("security find-certificate -c 'Hyperself Code Signing' >/dev/null 2>&1")
-    identity = has_cert ? "Hyperself Code Signing" : "-"
-    system "codesign", "-s", identity, "--identifier", "dev.hyperself.keystroke-forwarder", "-f", opt_bin/"keystroke-forwarder" if (opt_bin/"keystroke-forwarder").exist?
+    (Pathname.new(Dir.home)/".local/share/rust-keylogger").mkpath
+    (Pathname.new(Dir.home)/".config/hyperself").mkpath
   end
 
   def caveats
