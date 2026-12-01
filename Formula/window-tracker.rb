@@ -1,14 +1,14 @@
 class WindowTracker < Formula
   desc "Hyperself Window and Focus Telemetry Daemon for macOS"
   homepage "https://hyperself.dev"
-  version "2026.12.1"
+  version "2026.12.2"
   license "MIT"
 
-  url "https://github.com/gustawdaniel/window-tracker/releases/download/v2026.12.1/window_tracker.py"
-  sha256 "3758849cb0ab7697c33590ab42e82d734dc51042b3801f8d03699d2839079f1e"
+  url "https://github.com/gustawdaniel/window-tracker/releases/download/v2026.12.2/window_tracker.py"
+  sha256 "28878defd910f4f186153200326e0cbb5598a002b00fe2a3d256e84107db660e"
 
   resource "helper" do
-    url "https://github.com/gustawdaniel/window-tracker/releases/download/v2026.12.1/mac_window_helper-darwin-universal"
+    url "https://github.com/gustawdaniel/window-tracker/releases/download/v2026.12.2/mac_window_helper-darwin-universal"
     sha256 "f10367980bce6c0d586ece98eabb41e7ab5e9d9016cdbfc9ffcebc1f49b3a320"
   end
 

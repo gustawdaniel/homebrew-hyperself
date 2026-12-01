@@ -4,7 +4,7 @@ class AtuinForwarder < Formula
   version "2026.12.1"
   license "MIT"
 
-  url "https://github.com/gustawdaniel/brain-cli/releases/download/v2026.12.1/atuin-otlp-forwarder.py"
+  url "https://github.com/gustawdaniel/brain-agents/releases/download/v2026.12.1/atuin-otlp-forwarder.py"
   sha256 "8934745594dd62a0e9cd1e743c35ace2689cceed63968475f04c8cad03c1eb54"
 
   def install

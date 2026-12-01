@@ -7,11 +7,11 @@ class Keylogger < Formula
   on_macos do
     on_arm do
       url "https://github.com/gustawdaniel/key-logger/releases/download/v2026.12.1/keylogger-darwin-arm64"
-      sha256 "38d63487aa852a7aad5f76f5429fbdc7664f72f2a876d0035aa0318187b42c40"
+      sha256 "4db89e38717a57609e1f5880da16d2a71113aef8362cc3be57940270e4e2bd9d"
     end
     on_intel do
       url "https://github.com/gustawdaniel/key-logger/releases/download/v2026.12.1/keylogger-darwin-amd64"
-      sha256 "f2fd92e0bc5f9a3c174988314362ece2eb4a6ad6310779f26bca3a232320e256"
+      sha256 "7ae7405e29c6dd787c04c7ce1a3a7d0b80e55bd866aec52337971217aedd66fe"
     end
   end
 

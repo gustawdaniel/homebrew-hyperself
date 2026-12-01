@@ -1,17 +1,17 @@
 class Hyperself < Formula
   desc "Official CLI client for hyperself.dev and Brain OS"
   homepage "https://hyperself.dev"
-  version "2026.12.1"
+  version "2026.12.2"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/gustawdaniel/brain-cli/releases/download/v2026.12.1/brain-darwin-arm64"
-      sha256 "fe2a075f4542e4a6280dbe340a4654c2cdc549ecaf8c4f962eb7a3ff0d6a5acc"
+      url "https://github.com/gustawdaniel/brain-cli/releases/download/v2026.12.2/brain-darwin-arm64"
+      sha256 "930180079ce29b7f004b843abc37870e565a4e4e0709fc4510d6cab50853a2a7"
     end
     on_intel do
-      url "https://github.com/gustawdaniel/brain-cli/releases/download/v2026.12.1/brain-darwin-amd64"
-      sha256 "e4ef68c3a9eb5b43e4b22f4b4f26c9f1748eb38f354e79b11c9aef663d1b03b0"
+      url "https://github.com/gustawdaniel/brain-cli/releases/download/v2026.12.2/brain-darwin-amd64"
+      sha256 "3f66400712351a1dc4dfa180f948620bbd0c7affe552019e34fc81d737cfdaf5"
     end
   end
 
