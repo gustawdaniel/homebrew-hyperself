@@ -36,8 +36,7 @@ class Keylogger < Formula
     (Pathname.new(Dir.home)/".local/share/rust-keylogger").mkpath
     (Pathname.new(Dir.home)/".config/rust-keylogger").mkpath
 
-    has_cert = system("security", "find-certificate", "-c", "Hyperself Code Signing",
-                      out: File::NULL, err: File::NULL)
+    has_cert = quiet_system("security", "find-certificate", "-c", "Hyperself Code Signing")
     identity = has_cert ? "Hyperself Code Signing" : "-"
     system "codesign", "-s", identity, "--identifier", "dev.hyperself.keylogger", "-f", opt_bin/"rust-keylogger"
   end

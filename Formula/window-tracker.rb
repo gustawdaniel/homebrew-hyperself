@@ -38,8 +38,7 @@ class WindowTracker < Formula
     (Pathname.new(Dir.home)/".config/hyperself").mkpath
 
     if (opt_bin/"mac_window_helper").exist?
-      has_cert = system("security", "find-certificate", "-c", "Hyperself Code Signing",
-                        out: File::NULL, err: File::NULL)
+      has_cert = quiet_system("security", "find-certificate", "-c", "Hyperself Code Signing")
       identity = has_cert ? "Hyperself Code Signing" : "-"
       system "codesign", "-s", identity, "--identifier", "dev.hyperself.window-tracker", "-f", opt_bin/"mac_window_helper"
     end
